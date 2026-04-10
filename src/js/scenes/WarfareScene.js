@@ -4,6 +4,11 @@ class WarfareScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.get('HUDScene')) {
+            this.scene.launch('HUDScene');
+        }
+
         // 背景
         this.add.image(400, 300, 'battle_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.45);
@@ -69,7 +74,7 @@ class WarfareScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })
             .on('pointerout', function () { this.setStyle({ fill: '#cccccc' }); })
-            .on('pointerdown', () => this.scene.start('MenuScene'));
+            .on('pointerdown', () => { this.scene.stop('WarfareScene'); this.scene.start('MenuScene'); });
     }
 
     makeTargetCard(x, y, target) {
@@ -120,7 +125,7 @@ class WarfareScene extends Phaser.Scene {
         if (over) {
             this.time.delayedCall(2000, () => { this.scene.stop('HUDScene'); this.scene.start('GameOverScene', { reason: over }); });
         } else {
-            this.time.delayedCall(2000, () => this.scene.start('MenuScene'));
+            this.time.delayedCall(2000, () => { this.scene.stop('WarfareScene'); this.scene.start('MenuScene'); });
         }
     }
 

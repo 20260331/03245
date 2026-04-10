@@ -4,8 +4,12 @@ class HUDScene extends Phaser.Scene {
     }
 
     create() {
-        // 顶部半透明黑色HUD背景
-        this.add.image(400, 27, 'hudBg');
+        console.log('HUDScene: create() called');
+
+        // 顶部半透明黑色HUD背景 - 使用更显眼的颜色测试
+        const bg = this.add.graphics();
+        bg.fillStyle(0x000000, 0.8);
+        bg.fillRect(0, 0, 800, 55);
 
         const style = { font: 'bold 16px Arial', fill: '#FFD700' };
         const styleW = { font: 'bold 16px Arial', fill: '#ffffff' };
@@ -23,6 +27,7 @@ class HUDScene extends Phaser.Scene {
         this.makeIcon(594, 16, 0x66aaff);  // 精力
 
         this.updateHUD();
+        console.log('HUDScene: HUD created successfully');
     }
 
     makeIcon(x, y, color) {

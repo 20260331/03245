@@ -4,6 +4,11 @@ class HaremScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.get('HUDScene')) {
+            this.scene.launch('HUDScene');
+        }
+
         // 背景
         this.add.image(400, 300, 'harem_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.35);
@@ -26,7 +31,7 @@ class HaremScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive();
         back.on('pointerover', () => back.setStyle({ fill: '#fff' }));
         back.on('pointerout', () => back.setStyle({ fill: '#ffe8b0' }));
-        back.on('pointerdown', () => this.scene.start('MenuScene'));
+        back.on('pointerdown', () => { this.scene.stop('HaremScene'); this.scene.start('MenuScene'); });
     }
 
     createCharacter(x, y, textureKey, name, dataKey, cost, affGain) {
