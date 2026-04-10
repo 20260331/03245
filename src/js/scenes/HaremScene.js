@@ -4,24 +4,33 @@ class HaremScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动/确保 HUD 显示
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene'); // HUDScene create 会自动调用 updateHUD
+        } else {
+            const hud = this.scene.get('HUDScene');
+            if (hud) hud.updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景
         this.add.image(400, 300, 'harem_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.35);
 
         // 标题
-        this.add.text(400, 45, '「后宫佳丽」', {
+        this.add.text(400, 90, '「后宫佳丽」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#5a0000', strokeThickness: 4
         }).setOrigin(0.5);
 
         // 皇后
-        this.createCharacter(200, 280, 'queen', '皇后·青岚', 'queen', 200, 120);
+        this.createCharacter(200, 310, 'queen', '皇后·青岚', 'queen', 200, 120);
 
         // 贵妃
-        this.createCharacter(600, 280, 'consort', '贵妃·秋水', 'consort', 150, 80);
+        this.createCharacter(600, 310, 'consort', '贵妃·秋水', 'consort', 150, 80);
 
         // 返回按钮
-        const back = this.add.text(400, 560, '[ 移驾回宫 ]', {
+        const back = this.add.text(400, 570, '[ 移驾回宫 ]', {
             font: '22px Arial', fill: '#ffe8b0'
         }).setOrigin(0.5).setInteractive();
         back.on('pointerover', () => back.setStyle({ fill: '#fff' }));

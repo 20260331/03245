@@ -4,22 +4,31 @@ class CourtScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动/确保 HUD 显示
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene'); // HUDScene create 会自动调用 updateHUD
+        } else {
+            const hud = this.scene.get('HUDScene');
+            if (hud) hud.updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景：金殿
         this.add.image(400, 300, 'throne_room').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.4);
 
         // 标题
-        this.add.text(400, 45, '「御门听政」', {
+        this.add.text(400, 90, '「御门听政」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#5a0000', strokeThickness: 4
         }).setOrigin(0.5);
 
         // 朝臣立绘
-        const minister = this.add.image(130, 390, 'minister').setAlpha(0.95);
+        const minister = this.add.image(130, 410, 'minister').setAlpha(0.95);
         minister.setDisplaySize(140, 260);
 
         // 皇帝立绘（右侧）
-        const emperor = this.add.image(670, 360, 'emperor').setAlpha(0.9);
+        const emperor = this.add.image(670, 380, 'emperor').setAlpha(0.9);
         emperor.setDisplaySize(150, 280);
 
         // 随机抽一张奏折
@@ -27,11 +36,11 @@ class CourtScene extends Phaser.Scene {
         this.currentEvent = Phaser.Utils.Array.GetRandom(petitions);
 
         // 对话框
-        this.add.image(400, 300, 'dialogBg');
-        this.add.text(400, 220, '【 奏折 】', {
+        this.add.image(400, 330, 'dialogBg');
+        this.add.text(400, 250, '【 奏折 】', {
             font: 'bold 22px serif', fill: '#FFD700'
         }).setOrigin(0.5);
-        this.add.text(400, 295, this.currentEvent.text, {
+        this.add.text(400, 325, this.currentEvent.text, {
             font: '20px Arial', fill: '#fff',
             wordWrap: { width: 580 }, align: 'center'
         }).setOrigin(0.5);
@@ -39,22 +48,22 @@ class CourtScene extends Phaser.Scene {
         // 效果预览
         const eff = this.currentEvent.effects;
         const effStr = this.formatEffects(eff);
-        this.add.text(400, 375, '批准效果: ' + effStr, {
+        this.add.text(400, 405, '批准效果: ' + effStr, {
             font: '16px Arial', fill: '#aaffaa'
         }).setOrigin(0.5);
 
         const rejEff = this.currentEvent.rejectEffects;
         const rejStr = this.formatEffects(rejEff);
-        this.add.text(400, 400, '驳回效果: ' + rejStr, {
+        this.add.text(400, 430, '驳回效果: ' + rejStr, {
             font: '16px Arial', fill: '#ffaaaa'
         }).setOrigin(0.5);
 
         // 按钮
-        this.makeBtn(260, 465, '✅  准奏', 'btnGreen', () => this.applyEffects(this.currentEvent.effects, '准奏，退朝！'));
-        this.makeBtn(540, 465, '❌  驳回', 'btnRed', () => this.applyEffects(this.currentEvent.rejectEffects, '驳回，退朝！'));
+        this.makeBtn(260, 495, '✅  准奏', 'btnGreen', () => this.applyEffects(this.currentEvent.effects, '准奏，退朝！'));
+        this.makeBtn(540, 495, '❌  驳回', 'btnRed', () => this.applyEffects(this.currentEvent.rejectEffects, '驳回，退朝！'));
 
         // 退朝
-        this.add.text(400, 555, '[ 不作处理，退朝 ]', {
+        this.add.text(400, 570, '[ 不作处理，退朝 ]', {
             font: '18px Arial', fill: '#cccccc'
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })
