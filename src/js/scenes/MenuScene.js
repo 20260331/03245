@@ -31,6 +31,7 @@ class MenuScene extends Phaser.Scene {
         } else {
             this.scene.get('HUDScene').updateHUD();
         }
+        this.scene.bringToTop('HUDScene');
 
         // 功能按钮
         const buttons = [
@@ -53,7 +54,7 @@ class MenuScene extends Phaser.Scene {
             bg.setInteractive(new Phaser.Geom.Rectangle(180, y - 25, 280, 50), Phaser.Geom.Rectangle.Contains);
             bg.on('pointerover', () => { bg.clear(); bg.fillStyle(btn.color + 0x222222, 1); bg.fillRoundedRect(180, y - 25, 280, 50, 10); });
             bg.on('pointerout', () => { bg.clear(); bg.fillStyle(btn.color, 0.9); bg.fillRoundedRect(180, y - 25, 280, 50, 10); });
-            bg.on('pointerdown', () => { this.cameras.main.fade(300, 0, 0, 0, false, (cam, t) => { if (t === 1) this.scene.start(btn.scene); }); });
+            bg.on('pointerdown', () => { this.cameras.main.fade(300, 0, 0, 0, false, (cam, t) => { if (t === 1) { this.scene.stop(); this.scene.run(btn.scene); } }); });
         });
 
         // 休养按钮

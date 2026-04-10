@@ -4,8 +4,10 @@ class HUDScene extends Phaser.Scene {
     }
 
     create() {
-        // 顶部半透明黑色HUD背景
-        this.add.image(400, 27, 'hudBg');
+        // 顶部半透黑色HUD背景
+        const hudBg = this.add.graphics();
+        hudBg.fillStyle(0x000000, 0.7);  // 70%透明度
+        hudBg.fillRect(0, 0, 800, 54);
 
         const style = { font: 'bold 16px Arial', fill: '#FFD700' };
         const styleW = { font: 'bold 16px Arial', fill: '#ffffff' };

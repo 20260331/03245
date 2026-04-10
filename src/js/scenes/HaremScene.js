@@ -4,12 +4,20 @@ class HaremScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene');
+        } else {
+            this.scene.get('HUDScene').updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景
         this.add.image(400, 300, 'harem_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.35);
 
         // 标题
-        this.add.text(400, 45, '「后宫佳丽」', {
+        this.add.text(400, 80, '「后宫佳丽」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#5a0000', strokeThickness: 4
         }).setOrigin(0.5);
@@ -26,7 +34,7 @@ class HaremScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive();
         back.on('pointerover', () => back.setStyle({ fill: '#fff' }));
         back.on('pointerout', () => back.setStyle({ fill: '#ffe8b0' }));
-        back.on('pointerdown', () => this.scene.start('MenuScene'));
+        back.on('pointerdown', () => { this.scene.stop(); this.scene.run('MenuScene'); });
     }
 
     createCharacter(x, y, textureKey, name, dataKey, cost, affGain) {
