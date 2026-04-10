@@ -4,12 +4,20 @@ class CourtScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene');
+        } else {
+            this.scene.get('HUDScene').updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景：金殿
         this.add.image(400, 300, 'throne_room').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.4);
 
         // 标题
-        this.add.text(400, 45, '「御门听政」', {
+        this.add.text(400, 80, '「御门听政」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#5a0000', strokeThickness: 4
         }).setOrigin(0.5);
@@ -59,7 +67,7 @@ class CourtScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })
             .on('pointerout', function () { this.setStyle({ fill: '#cccccc' }); })
-            .on('pointerdown', () => this.scene.start('MenuScene'));
+            .on('pointerdown', () => { this.scene.stop(); this.scene.run('MenuScene'); });
     }
 
     formatEffects(fx) {
@@ -79,7 +87,7 @@ class CourtScene extends Phaser.Scene {
     }
 
     applyEffects(effects, msg) {
-        if (!effects) { this.scene.start('MenuScene'); return; }
+        if (!effects) { this.scene.stop(); this.scene.run('MenuScene'); return; }
         if (effects.treasury) window.GameData.treasury += effects.treasury;
         if (effects.publicSentiment) window.GameData.publicSentiment += effects.publicSentiment;
         if (effects.militaryPower) window.GameData.militaryPower += effects.militaryPower;
@@ -90,6 +98,6 @@ class CourtScene extends Phaser.Scene {
 
         const over = window.GameData.checkGameOver();
         if (over) { this.scene.stop('HUDScene'); this.scene.start('GameOverScene', { reason: over }); return; }
-        this.scene.start('MenuScene');
+        this.scene.stop(); this.scene.run('MenuScene');
     }
 }

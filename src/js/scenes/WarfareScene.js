@@ -4,12 +4,20 @@ class WarfareScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene');
+        } else {
+            this.scene.get('HUDScene').updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景
         this.add.image(400, 300, 'battle_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.45);
 
         // 标题
-        this.add.text(400, 45, '「御驾亲征」', {
+        this.add.text(400, 80, '「御驾亲征」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#00004a', strokeThickness: 4
         }).setOrigin(0.5);
@@ -17,10 +25,10 @@ class WarfareScene extends Phaser.Scene {
         // 当前军力面板
         const panel = this.add.graphics();
         panel.fillStyle(0x000000, 0.65);
-        panel.fillRoundedRect(25, 70, 220, 75, 10);
+        panel.fillRoundedRect(25, 110, 220, 75, 10);
 
-        this.add.text(135, 90, '⚔  当前军力', { font: '18px Arial', fill: '#aaddff' }).setOrigin(0.5);
-        this.add.text(135, 120, `${window.GameData.militaryPower}`, {
+        this.add.text(135, 130, '⚔  当前军力', { font: '18px Arial', fill: '#aaddff' }).setOrigin(0.5);
+        this.add.text(135, 160, `${window.GameData.militaryPower}`, {
             font: 'bold 28px Arial', fill: '#ffffff'
         }).setOrigin(0.5);
 
@@ -29,7 +37,7 @@ class WarfareScene extends Phaser.Scene {
         emp.setDisplaySize(150, 280);
 
         // 战争目标
-        this.add.text(300, 100, '选择出征目标：', {
+        this.add.text(300, 130, '选择出征目标：', {
             font: '22px Arial', fill: '#ffe8b0'
         }).setOrigin(0.5);
 
@@ -69,7 +77,7 @@ class WarfareScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })
             .on('pointerout', function () { this.setStyle({ fill: '#cccccc' }); })
-            .on('pointerdown', () => this.scene.start('MenuScene'));
+            .on('pointerdown', () => { this.scene.stop(); this.scene.run('MenuScene'); });
     }
 
     makeTargetCard(x, y, target) {
@@ -120,7 +128,7 @@ class WarfareScene extends Phaser.Scene {
         if (over) {
             this.time.delayedCall(2000, () => { this.scene.stop('HUDScene'); this.scene.start('GameOverScene', { reason: over }); });
         } else {
-            this.time.delayedCall(2000, () => this.scene.start('MenuScene'));
+            this.time.delayedCall(2000, () => { this.scene.stop(); this.scene.run('MenuScene'); });
         }
     }
 
