@@ -4,6 +4,11 @@ class CourtScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动 HUD
+        if (!this.scene.get('HUDScene')) {
+            this.scene.launch('HUDScene');
+        }
+
         // 背景：金殿
         this.add.image(400, 300, 'throne_room').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.4);
@@ -59,7 +64,7 @@ class CourtScene extends Phaser.Scene {
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })
             .on('pointerout', function () { this.setStyle({ fill: '#cccccc' }); })
-            .on('pointerdown', () => this.scene.start('MenuScene'));
+            .on('pointerdown', () => { this.scene.stop('CourtScene'); this.scene.start('MenuScene'); });
     }
 
     formatEffects(fx) {
@@ -79,7 +84,7 @@ class CourtScene extends Phaser.Scene {
     }
 
     applyEffects(effects, msg) {
-        if (!effects) { this.scene.start('MenuScene'); return; }
+        if (!effects) { this.scene.stop('CourtScene'); this.scene.start('MenuScene'); return; }
         if (effects.treasury) window.GameData.treasury += effects.treasury;
         if (effects.publicSentiment) window.GameData.publicSentiment += effects.publicSentiment;
         if (effects.militaryPower) window.GameData.militaryPower += effects.militaryPower;
@@ -90,6 +95,7 @@ class CourtScene extends Phaser.Scene {
 
         const over = window.GameData.checkGameOver();
         if (over) { this.scene.stop('HUDScene'); this.scene.start('GameOverScene', { reason: over }); return; }
+        this.scene.stop('CourtScene');
         this.scene.start('MenuScene');
     }
 }

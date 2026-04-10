@@ -26,10 +26,8 @@ class MenuScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         // 启动 HUD
-        if (!this.scene.isActive('HUDScene')) {
+        if (!this.scene.get('HUDScene')) {
             this.scene.launch('HUDScene');
-        } else {
-            this.scene.get('HUDScene').updateHUD();
         }
 
         // 功能按钮
