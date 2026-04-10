@@ -25,12 +25,14 @@ class MenuScene extends Phaser.Scene {
             stroke: '#000', strokeThickness: 2
         }).setOrigin(0.5);
 
-        // 启动 HUD
+        // 启动/确保 HUD 显示
         if (!this.scene.isActive('HUDScene')) {
-            this.scene.launch('HUDScene');
+            this.scene.launch('HUDScene'); // HUDScene create 会自动调用 updateHUD
         } else {
-            this.scene.get('HUDScene').updateHUD();
+            const hud = this.scene.get('HUDScene');
+            if (hud) hud.updateHUD();
         }
+        this.scene.bringToTop('HUDScene');
 
         // 功能按钮
         const buttons = [
@@ -67,16 +69,6 @@ class MenuScene extends Phaser.Scene {
 
         restBg.setInteractive(new Phaser.Geom.Rectangle(180, restY - 25, 280, 50), Phaser.Geom.Rectangle.Contains);
         restBg.on('pointerdown', () => this.advanceMonth());
-
-        // 年份信息显示在右下角
-        this.dateLabel = this.add.text(780, 580, '', {
-            font: '16px Arial', fill: '#ffe8b0', align: 'right'
-        }).setOrigin(1, 1);
-        this.updateDateLabel();
-    }
-
-    updateDateLabel() {
-        this.dateLabel.setText(`第 ${window.GameData.year} 年  第 ${window.GameData.month} 月`);
     }
 
     advanceMonth() {
@@ -91,7 +83,6 @@ class MenuScene extends Phaser.Scene {
 
         // 更新 HUD
         this.scene.get('HUDScene').updateHUD();
-        this.updateDateLabel();
 
         const over = window.GameData.checkGameOver();
         if (over) {

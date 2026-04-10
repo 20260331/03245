@@ -4,12 +4,21 @@ class WarfareScene extends Phaser.Scene {
     }
 
     create() {
+        // 启动/确保 HUD 显示
+        if (!this.scene.isActive('HUDScene')) {
+            this.scene.launch('HUDScene'); // HUDScene create 会自动调用 updateHUD
+        } else {
+            const hud = this.scene.get('HUDScene');
+            if (hud) hud.updateHUD();
+        }
+        this.scene.bringToTop('HUDScene');
+
         // 背景
         this.add.image(400, 300, 'battle_bg').setDisplaySize(800, 600);
         this.add.rectangle(400, 300, 800, 600, 0x000000, 0.45);
 
         // 标题
-        this.add.text(400, 45, '「御驾亲征」', {
+        this.add.text(400, 90, '「御驾亲征」', {
             font: 'bold 34px serif', fill: '#FFD700',
             stroke: '#00004a', strokeThickness: 4
         }).setOrigin(0.5);
@@ -17,29 +26,29 @@ class WarfareScene extends Phaser.Scene {
         // 当前军力面板
         const panel = this.add.graphics();
         panel.fillStyle(0x000000, 0.65);
-        panel.fillRoundedRect(25, 70, 220, 75, 10);
+        panel.fillRoundedRect(25, 120, 220, 75, 10);
 
-        this.add.text(135, 90, '⚔  当前军力', { font: '18px Arial', fill: '#aaddff' }).setOrigin(0.5);
-        this.add.text(135, 120, `${window.GameData.militaryPower}`, {
+        this.add.text(135, 140, '⚔  当前军力', { font: '18px Arial', fill: '#aaddff' }).setOrigin(0.5);
+        this.add.text(135, 170, `${window.GameData.militaryPower}`, {
             font: 'bold 28px Arial', fill: '#ffffff'
         }).setOrigin(0.5);
 
         // 皇帝立绘
-        const emp = this.add.image(670, 330, 'emperor').setAlpha(0.9);
+        const emp = this.add.image(670, 360, 'emperor').setAlpha(0.9);
         emp.setDisplaySize(150, 280);
 
         // 战争目标
-        this.add.text(300, 100, '选择出征目标：', {
+        this.add.text(300, 145, '选择出征目标：', {
             font: '22px Arial', fill: '#ffe8b0'
         }).setOrigin(0.5);
 
         EventSystem.warTargets.forEach((target, i) => {
-            const y = 185 + i * 120;
+            const y = 210 + i * 110;
             this.makeTargetCard(300, y, target);
         });
 
         // 招兵买马
-        const trainY = 440;
+        const trainY = 450;
         const trainCard = this.add.graphics();
         trainCard.fillStyle(0x0a3a0a, 0.85);
         trainCard.fillRoundedRect(100, trainY, 400, 60, 10);
@@ -64,7 +73,7 @@ class WarfareScene extends Phaser.Scene {
         });
 
         // 返回
-        this.add.text(400, 560, '[ 班师回朝 ]', {
+        this.add.text(400, 570, '[ 班师回朝 ]', {
             font: '22px Arial', fill: '#cccccc'
         }).setOrigin(0.5).setInteractive()
             .on('pointerover', function () { this.setStyle({ fill: '#fff' }); })

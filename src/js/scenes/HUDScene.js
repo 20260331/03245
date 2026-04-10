@@ -32,6 +32,7 @@ class HUDScene extends Phaser.Scene {
     }
 
     updateHUD() {
+        if (!this.yearText) return;  // 防御性检查：场景未完全创建时不更新
         const d = window.GameData;
         this.yearText.setText(`⏳ ${d.year}年 ${d.month}月`);
         this.treasuryText.setText(` 国库: ${d.treasury}`);
